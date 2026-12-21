@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thi thử Toán 12 HK1 (2026–2027) • Đề V1 &amp; Đề V2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
+    crossorigin="anonymous"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-root">
+    <!-- Top global bar (shown in Lobby & Leaderboard views) -->
+    <header id="global-header" class="global-header">
+      <div class="container header-inner">
+        <button type="button" class="brand" id="nav-home" aria-label="Về trang chủ">
+          <span class="brand-mark" aria-hidden="true">∫</span>
+          <span class="brand-text">
+            <strong>Toán 12 HK1</strong>
+            <span>Phòng thi trực tuyến</span>
+          </span>
+        </button>
+        <nav class="header-nav" aria-label="Điều hướng chính">
+          <button type="button" class="nav-btn is-active" data-nav="lobby">Danh sách đề</button>
+          <button type="button" class="nav-btn" data-nav="leaderboard">
+            <span>Bảng xếp hạng</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main dynamic view mount -->
+    <main id="view-root" class="view-root"></main>
+
+    <!-- Confirm submit modal -->
+    <div id="submit-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="submit-modal-title">
+      <div class="modal-card">
+        <h2 id="submit-modal-title" class="modal-title">Xác nhận nộp bài?</h2>
+        <div id="submit-modal-body" class="modal-body"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="btn-cancel-submit">Tiếp tục làm bài</button>
+          <button type="button" class="btn btn-primary" id="btn-confirm-submit">Nộp bài &amp; chấm điểm</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile answer sheet drawer -->
+    <div id="sheet-drawer" class="drawer-backdrop" hidden role="dialog" aria-modal="true" aria-label="Phiếu trả lời">
+      <div class="drawer-panel">
+        <div class="drawer-head">
+          <h3>Phiếu trả lời</h3>
+          <button type="button" class="btn-icon" id="btn-close-drawer" aria-label="Đóng phiếu trả lời">✕</button>
+        </div>
+        <div id="drawer-sheet-body" class="drawer-body"></div>
+      </div>
+    </div>
+
+    <!-- Toast notification -->
+    <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
+  </div>
+
+  <!-- KaTeX CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <!-- Data & SVG diagrams (plain globals for file:// compatibility) -->
+  <script src="components/graphs.js"></script>
+  <script src="data/exam-v1.js"></script>
+  <script src="data/exam-v2.js"></script>
+  <script src="data/exam-generator.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

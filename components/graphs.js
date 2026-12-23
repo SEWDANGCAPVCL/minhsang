@@ -1,17 +1,17 @@
 /* Accurate inline SVG mathematical graphs and geometric diagrams for Toan 12 HK1 */
 (function () {
   const C = {
-    ink: '#0F2342',
-    muted: '#5A6B84',
-    grid: '#E6ECF4',
-    axis: '#1E3354',
-    asymptote: '#5B708E',
-    curve: '#14539A',
-    accent: '#C84B28',
-    emerald: '#0E7C5B',
-    gold: '#D98218',
-    water: '#DCEBF9',
-    waterStroke: '#5E99D4',
+    ink: '#111111',
+    muted: '#555555',
+    grid: '#E6E6E6',
+    axis: '#111111',
+    asymptote: '#777777',
+    curve: '#111111',
+    accent: '#000000',
+    emerald: '#222222',
+    gold: '#333333',
+    water: '#F0F0F0',
+    waterStroke: '#999999',
     paper: '#FFFFFF',
   };
 
@@ -206,7 +206,7 @@
         <line x1="108" y1="162" x2="204" y2="144" stroke="${C.accent}" stroke-width="1.5" stroke-dasharray="4 3" />
         <!-- Visible edges -->
         <g stroke="${C.curve}" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round">
-          <polygon points="78,82 216,82 270,38 132,38" fill="#F2F6FC" fill-opacity="0.55" />
+          <polygon points="78,82 216,82 270,38 132,38" fill="#F2F2F2" fill-opacity="0.7" />
           <line x1="54" y1="206" x2="192" y2="206" />
           <line x1="192" y1="206" x2="246" y2="162" />
           <line x1="54" y1="206" x2="78" y2="82" />
@@ -253,7 +253,7 @@
         const h = d.v * unitY;
         const y = oy - h;
         bars += `
-          <rect x="${x}" y="${y.toFixed(1)}" width="${bw}" height="${h.toFixed(1)}" fill="#9DC2EB" stroke="${C.curve}" stroke-width="1.3" />
+          <rect x="${x}" y="${y.toFixed(1)}" width="${bw}" height="${h.toFixed(1)}" fill="#DCDCDC" stroke="${C.curve}" stroke-width="1.3" />
           <text x="${x + bw / 2}" y="${(y - 6).toFixed(1)}" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-weight="600" font-size="11.5" fill="${C.ink}">${d.v}</text>
         `;
         ticksX += `<text x="${x}" y="${oy + 16}" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" fill="${C.ink}">${d.label}</text>`;
@@ -293,11 +293,11 @@
       <svg class="math-svg math-svg-wide" viewBox="0 0 420 185" role="img" aria-label="Sơ đồ sông rộng 100 m và khoảng cách đường chim bay AB = 1000 m">
         <rect width="420" height="185" rx="8" fill="${C.paper}" />
         <!-- Banks -->
-        <rect x="16" y="16" width="388" height="32" rx="4" fill="#EEF3E6" stroke="#C5D3B4" stroke-width="1" />
-        <rect x="16" y="137" width="388" height="32" rx="4" fill="#EEF3E6" stroke="#C5D3B4" stroke-width="1" />
+        <rect x="16" y="16" width="388" height="32" rx="4" fill="#F5F5F5" stroke="#BDBDBD" stroke-width="1" />
+        <rect x="16" y="137" width="388" height="32" rx="4" fill="#F5F5F5" stroke="#BDBDBD" stroke-width="1" />
         <!-- Water -->
         <rect x="16" y="48" width="388" height="89" fill="${C.water}" stroke="${C.waterStroke}" stroke-width="1" />
-        <g stroke="#B2D4F2" stroke-width="1.2" stroke-linecap="round">
+        <g stroke="#C6C6C6" stroke-width="1.2" stroke-linecap="round">
           <path d="M36 74 Q58 68 80 74 T124 74" fill="none" />
           <path d="M210 92 Q232 86 254 92 T298 92" fill="none" />
           <path d="M72 114 Q94 108 116 114 T160 114" fill="none" />
@@ -318,8 +318,8 @@
         <circle cx="300" cy="137" r="5" fill="${C.curve}" stroke="#fff" stroke-width="1.5" />
         <!-- Labels -->
         <text x="80" y="34" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-weight="700" font-size="11" fill="${C.accent}">B (MỤC TIÊU)</text>
-        <text x="210" y="35" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#465A38">Bờ sông</text>
-        <text x="200" y="157" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#465A38">Bờ sông</text>
+        <text x="210" y="35" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#333333">Bờ sông</text>
+        <text x="200" y="157" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#333333">Bờ sông</text>
         <text x="300" y="158" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-weight="700" font-size="12" fill="${C.curve}">A (Cứu hộ)</text>
       </svg>
     `,
@@ -333,28 +333,28 @@
         </defs>
         <rect width="360" height="250" rx="8" fill="${C.paper}" />
         <!-- Room walls -->
-        <polygon points="180,152 38,214 38,54 180,14" fill="#F6F8FC" stroke="#CFD9E6" stroke-width="1" />
-        <polygon points="180,152 322,214 322,54 180,14" fill="#EDF2F9" stroke="#CFD9E6" stroke-width="1" />
-        <polygon points="180,152 38,214 180,242 322,214" fill="#FFFFFF" stroke="#CFD9E6" stroke-width="1" />
+        <polygon points="180,152 38,214 38,54 180,14" fill="#F7F7F7" stroke="#CCCCCC" stroke-width="1" />
+        <polygon points="180,152 322,214 322,54 180,14" fill="#EFEFEF" stroke="#CCCCCC" stroke-width="1" />
+        <polygon points="180,152 38,214 180,242 322,214" fill="#FFFFFF" stroke="#CCCCCC" stroke-width="1" />
         <!-- Axes -->
         <line x1="180" y1="152" x2="180" y2="16" stroke="${C.curve}" stroke-width="1.8" marker-end="url(#arr-room)" />
         <line x1="180" y1="152" x2="48" y2="210" stroke="${C.curve}" stroke-width="1.8" marker-end="url(#arr-room)" />
         <line x1="180" y1="152" x2="312" y2="210" stroke="${C.curve}" stroke-width="1.8" marker-end="url(#arr-room)" />
         <!-- Left Tree (A) -->
         <g transform="translate(106,100)">
-          <rect x="-4" y="64" width="8" height="12" fill="#7A4F2B" rx="1" />
-          <polygon points="0,0 -26,32 26,32" fill="#2A7A58" stroke="#1E5A40" stroke-width="1" />
-          <polygon points="0,18 -31,52 31,52" fill="#22684A" stroke="#1E5A40" stroke-width="1" />
-          <polygon points="0,36 -35,66 35,66" fill="#1C583E" stroke="#1E5A40" stroke-width="1" />
-          <circle cx="0" cy="0" r="4.5" fill="${C.gold}" stroke="#fff" stroke-width="1.2" />
+          <rect x="-4" y="64" width="8" height="12" fill="#444444" rx="1" />
+          <polygon points="0,0 -26,32 26,32" fill="#555555" stroke="#222222" stroke-width="1" />
+          <polygon points="0,18 -31,52 31,52" fill="#3D3D3D" stroke="#222222" stroke-width="1" />
+          <polygon points="0,36 -35,66 35,66" fill="#2A2A2A" stroke="#222222" stroke-width="1" />
+          <circle cx="0" cy="0" r="4.5" fill="${C.ink}" stroke="#fff" stroke-width="1.2" />
         </g>
         <!-- Right Tree (B) -->
         <g transform="translate(244,78)">
-          <rect x="-4" y="80" width="8" height="12" fill="#7A4F2B" rx="1" />
-          <polygon points="0,0 -22,36 22,36" fill="#2A7A58" stroke="#1E5A40" stroke-width="1" />
-          <polygon points="0,20 -27,58 27,58" fill="#22684A" stroke="#1E5A40" stroke-width="1" />
-          <polygon points="0,42 -31,82 31,82" fill="#1C583E" stroke="#1E5A40" stroke-width="1" />
-          <circle cx="0" cy="0" r="4.5" fill="${C.gold}" stroke="#fff" stroke-width="1.2" />
+          <rect x="-4" y="80" width="8" height="12" fill="#444444" rx="1" />
+          <polygon points="0,0 -22,36 22,36" fill="#555555" stroke="#222222" stroke-width="1" />
+          <polygon points="0,20 -27,58 27,58" fill="#3D3D3D" stroke="#222222" stroke-width="1" />
+          <polygon points="0,42 -31,82 31,82" fill="#2A2A2A" stroke="#222222" stroke-width="1" />
+          <circle cx="0" cy="0" r="4.5" fill="${C.ink}" stroke="#fff" stroke-width="1.2" />
         </g>
         <!-- LED wire A - P - B -->
         <polyline points="106,100 184,218 244,78" fill="none" stroke="${C.accent}" stroke-width="2.1" stroke-dasharray="5 3" />
@@ -459,15 +459,15 @@
             <td class="bbt-top">+∞</td>
             <td class="bbt-arrow">
               <svg viewBox="0 0 48 44" aria-hidden="true">
-                <line x1="6" y1="6" x2="40" y2="36" stroke="#14539A" stroke-width="1.6" />
-                <polygon points="43,39 34,37 39,31" fill="#14539A" />
+                <line x1="6" y1="6" x2="40" y2="36" stroke="#111111" stroke-width="1.6" />
+                <polygon points="43,39 34,37 39,31" fill="#111111" />
               </svg>
             </td>
             <td class="bbt-bot">−3</td>
             <td class="bbt-arrow">
               <svg viewBox="0 0 48 44" aria-hidden="true">
-                <line x1="6" y1="36" x2="40" y2="6" stroke="#14539A" stroke-width="1.6" />
-                <polygon points="43,3 34,5 39,11" fill="#14539A" />
+                <line x1="6" y1="36" x2="40" y2="6" stroke="#111111" stroke-width="1.6" />
+                <polygon points="43,3 34,5 39,11" fill="#111111" />
               </svg>
             </td>
             <td class="bbt-double-split">
@@ -476,15 +476,15 @@
             </td>
             <td class="bbt-arrow">
               <svg viewBox="0 0 48 44" aria-hidden="true">
-                <line x1="6" y1="36" x2="40" y2="6" stroke="#14539A" stroke-width="1.6" />
-                <polygon points="43,3 34,5 39,11" fill="#14539A" />
+                <line x1="6" y1="36" x2="40" y2="6" stroke="#111111" stroke-width="1.6" />
+                <polygon points="43,3 34,5 39,11" fill="#111111" />
               </svg>
             </td>
             <td class="bbt-top">13</td>
             <td class="bbt-arrow">
               <svg viewBox="0 0 48 44" aria-hidden="true">
-                <line x1="6" y1="6" x2="40" y2="36" stroke="#14539A" stroke-width="1.6" />
-                <polygon points="43,39 34,37 39,31" fill="#14539A" />
+                <line x1="6" y1="6" x2="40" y2="36" stroke="#111111" stroke-width="1.6" />
+                <polygon points="43,39 34,37 39,31" fill="#111111" />
               </svg>
             </td>
             <td class="bbt-bot">−∞</td>
@@ -500,7 +500,7 @@
         <rect width="250" height="245" rx="8" fill="${C.paper}" />
         <!-- Square ABCD: A(42,36), B(42,204), C(210,204), D(210,36) -->
         <!-- E on BD (midpoint for visual max area): E(126,120), M(42,120), N(126,36) -->
-        <rect x="42" y="36" width="168" height="168" fill="#F8FAFC" stroke="${C.ink}" stroke-width="1.8" />
+        <rect x="42" y="36" width="168" height="168" fill="#F8F8F8" stroke="${C.ink}" stroke-width="1.8" />
         <!-- Shaded pool AMEN -->
         <rect x="42" y="36" width="84" height="84" fill="${C.water}" stroke="${C.curve}" stroke-width="2" />
         <!-- Diagonal BD -->

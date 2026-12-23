@@ -2,16 +2,16 @@
    Generates completely new, mathematically verified 22-question exams on demand. */
 (function () {
   const C = {
-    ink: '#0F2342',
-    axis: '#1E3354',
-    asymptote: '#5B708E',
-    curve: '#14539A',
-    accent: '#C84B28',
-    emerald: '#0E7C5B',
-    gold: '#D98218',
-    grid: '#E6ECF4',
-    water: '#DCEBF9',
-    waterStroke: '#5E99D4',
+    ink: '#111111',
+    axis: '#111111',
+    asymptote: '#777777',
+    curve: '#111111',
+    accent: '#000000',
+    emerald: '#222222',
+    gold: '#333333',
+    grid: '#E6E6E6',
+    water: '#F0F0F0',
+    waterStroke: '#999999',
     paper: '#FFFFFF',
   };
 
@@ -339,7 +339,7 @@
       const h = v * unitY;
       const y = oy - h;
       bars += `
-        <rect x="${x}" y="${y.toFixed(1)}" width="${bw}" height="${h.toFixed(1)}" fill="#9DC2EB" stroke="${C.curve}" stroke-width="1.3" />
+        <rect x="${x}" y="${y.toFixed(1)}" width="${bw}" height="${h.toFixed(1)}" fill="#DCDCDC" stroke="${C.curve}" stroke-width="1.3" />
         <text x="${x + bw / 2}" y="${(y - 6).toFixed(1)}" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-weight="600" font-size="11.5" fill="${C.ink}">${v}</text>
       `;
       ticksX += `<text x="${x}" y="${oy + 16}" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" fill="${C.ink}">${edges[i]}</text>`;
@@ -376,10 +376,10 @@
     return `
       <svg class="math-svg math-svg-wide" viewBox="0 0 420 185" role="img" aria-label="Sơ đồ sông rộng ${widthM} m">
         <rect width="420" height="185" rx="8" fill="${C.paper}" />
-        <rect x="16" y="16" width="388" height="32" rx="4" fill="#EEF3E6" stroke="#C5D3B4" stroke-width="1" />
-        <rect x="16" y="137" width="388" height="32" rx="4" fill="#EEF3E6" stroke="#C5D3B4" stroke-width="1" />
+        <rect x="16" y="16" width="388" height="32" rx="4" fill="#F5F5F5" stroke="#BDBDBD" stroke-width="1" />
+        <rect x="16" y="137" width="388" height="32" rx="4" fill="#F5F5F5" stroke="#BDBDBD" stroke-width="1" />
         <rect x="16" y="48" width="388" height="89" fill="${C.water}" stroke="${C.waterStroke}" stroke-width="1" />
-        <g stroke="#B2D4F2" stroke-width="1.2" stroke-linecap="round">
+        <g stroke="#C6C6C6" stroke-width="1.2" stroke-linecap="round">
           <path d="M36 74 Q58 68 80 74 T124 74" fill="none" />
           <path d="M210 92 Q232 86 254 92 T298 92" fill="none" />
           <path d="M72 114 Q94 108 116 114 T160 114" fill="none" />
@@ -395,8 +395,8 @@
         <circle cx="80" cy="48" r="5" fill="${C.accent}" stroke="#fff" stroke-width="1.5" />
         <circle cx="300" cy="137" r="5" fill="${C.curve}" stroke="#fff" stroke-width="1.5" />
         <text x="80" y="34" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-weight="700" font-size="11" fill="${C.accent}">B (MỤC TIÊU)</text>
-        <text x="210" y="35" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#465A38">Bờ sông</text>
-        <text x="200" y="157" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#465A38">Bờ sông</text>
+        <text x="210" y="35" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#333333">Bờ sông</text>
+        <text x="200" y="157" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" fill="#333333">Bờ sông</text>
         <text x="300" y="158" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-weight="700" font-size="12" fill="${C.curve}">A (Cứu hộ)</text>
       </svg>
     `;
@@ -406,7 +406,7 @@
     return `
       <svg class="math-svg" viewBox="0 0 250 245" role="img" aria-label="Mảnh vườn hình vuông ABCD cạnh ${side} m và bể bơi AMEN">
         <rect width="250" height="245" rx="8" fill="${C.paper}" />
-        <rect x="42" y="36" width="168" height="168" fill="#F8FAFC" stroke="${C.ink}" stroke-width="1.8" />
+        <rect x="42" y="36" width="168" height="168" fill="#F8F8F8" stroke="${C.ink}" stroke-width="1.8" />
         <rect x="42" y="36" width="84" height="84" fill="${C.water}" stroke="${C.curve}" stroke-width="2" />
         <line x1="42" y1="204" x2="210" y2="36" stroke="${C.accent}" stroke-width="1.5" stroke-dasharray="5 3" />
         <circle cx="126" cy="120" r="4" fill="${C.accent}" />
@@ -429,9 +429,9 @@
     return `
       <svg class="math-svg" viewBox="0 0 260 245" role="img" aria-label="Tấm tôn hình vuông cạnh ${side} cm cắt 4 góc vuông x">
         <rect width="260" height="245" rx="8" fill="${C.paper}" />
-        <rect x="46" y="30" width="168" height="168" fill="#EEF4FB" stroke="${C.ink}" stroke-width="1.8" />
+        <rect x="46" y="30" width="168" height="168" fill="#F3F3F3" stroke="${C.ink}" stroke-width="1.8" />
         <!-- Cutout corners -->
-        <g fill="#FCEEE9" stroke="${C.accent}" stroke-width="1.4" stroke-dasharray="4 3">
+        <g fill="#E2E2E2" stroke="${C.accent}" stroke-width="1.4" stroke-dasharray="4 3">
           <rect x="46" y="30" width="36" height="36" />
           <rect x="178" y="30" width="36" height="36" />
           <rect x="46" y="162" width="36" height="36" />
@@ -460,7 +460,7 @@
         </defs>
         <rect width="300" height="245" rx="8" fill="${C.paper}" />
         <!-- Ceiling ellipse -->
-        <ellipse cx="150" cy="54" rx="92" ry="22" fill="#F2F6FC" stroke="${C.asymptote}" stroke-width="1.3" stroke-dasharray="5 3" />
+        <ellipse cx="150" cy="54" rx="92" ry="22" fill="#F3F3F3" stroke="${C.asymptote}" stroke-width="1.3" stroke-dasharray="5 3" />
         <!-- Center I to S height -->
         <line x1="150" y1="54" x2="150" y2="162" stroke="${C.asymptote}" stroke-width="1.2" stroke-dasharray="4 3" />
         <line x1="150" y1="54" x2="226" y2="66" stroke="${C.asymptote}" stroke-width="1.2" stroke-dasharray="3 2" />
@@ -498,31 +498,31 @@
         <rect width="420" height="205" rx="8" fill="${C.paper}" />
         <!-- Sea & Land -->
         <rect x="16" y="16" width="388" height="122" rx="4" fill="${C.water}" stroke="${C.waterStroke}" stroke-width="1" />
-        <rect x="16" y="138" width="388" height="51" rx="4" fill="#EEF3E6" stroke="#C5D3B4" stroke-width="1" />
+        <rect x="16" y="138" width="388" height="51" rx="4" fill="#F5F5F5" stroke="#BDBDBD" stroke-width="1" />
         <!-- Perpendicular BH -->
         <line x1="330" y1="50" x2="330" y2="138" stroke="${C.asymptote}" stroke-width="1.3" stroke-dasharray="4 3" />
         <rect x="320" y="128" width="10" height="10" fill="none" stroke="${C.asymptote}" stroke-width="1.2" />
         <!-- Proposed cable route A -> M -> B -->
-        <line x1="68" y1="138" x2="244" y2="138" stroke="${C.emerald || '#0E7C5B'}" stroke-width="3.2" />
-        <line x1="244" y1="138" x2="330" y2="50" stroke="${C.accent}" stroke-width="2.6" stroke-dasharray="6 3" />
+        <line x1="68" y1="138" x2="244" y2="138" stroke="#111111" stroke-width="3.2" />
+        <line x1="244" y1="138" x2="330" y2="50" stroke="#555555" stroke-width="2.4" stroke-dasharray="6 3" />
         <!-- Distance L bracket -->
         <line x1="68" y1="162" x2="330" y2="162" stroke="${C.ink}" stroke-width="1.1" />
         <line x1="68" y1="156" x2="68" y2="168" stroke="${C.ink}" stroke-width="1.1" />
         <line x1="330" y1="156" x2="330" y2="168" stroke="${C.ink}" stroke-width="1.1" />
         <!-- Points -->
-        <circle cx="68" cy="138" r="5" fill="#0E7C5B" stroke="#fff" stroke-width="1.5" />
-        <circle cx="244" cy="138" r="4.5" fill="${C.curve}" stroke="#fff" stroke-width="1.5" />
+        <circle cx="68" cy="138" r="5" fill="#111111" stroke="#fff" stroke-width="1.5" />
+        <circle cx="244" cy="138" r="4.5" fill="#444444" stroke="#fff" stroke-width="1.5" />
         <circle cx="330" cy="138" r="4" fill="${C.ink}" />
-        <circle cx="330" cy="50" r="7" fill="#D4E4C1" stroke="${C.accent}" stroke-width="1.8" />
+        <circle cx="330" cy="50" r="7" fill="#E6E6E6" stroke="#111111" stroke-width="1.8" />
         <!-- Labels -->
-        <text x="330" y="34" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-weight="700" font-size="11.5" fill="${C.accent}">Đảo B</text>
+        <text x="330" y="34" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-weight="700" font-size="11.5" fill="${C.ink}">Đảo B</text>
         <text x="339" y="98" font-family="Be Vietnam Pro, sans-serif" font-weight="600" font-size="11.5" fill="${C.ink}">${d} km</text>
-        <text x="68" y="154" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-weight="700" font-size="11" fill="#0E7C5B">Trạm A</text>
-        <text x="244" y="154" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-weight="700" font-size="11" fill="${C.curve}">M</text>
+        <text x="68" y="154" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-weight="700" font-size="11" fill="#111111">Trạm A</text>
+        <text x="244" y="154" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-weight="700" font-size="11" fill="${C.ink}">M</text>
         <text x="330" y="154" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-weight="700" font-size="11" fill="${C.ink}">H</text>
         <text x="199" y="180" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-weight="600" font-size="11.5" fill="${C.ink}">Bờ biển (AH = ${L} km)</text>
-        <text x="156" y="131" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.5" fill="#0E7C5B">Cáp trên bờ</text>
-        <text x="275" y="88" text-anchor="end" font-family="Be Vietnam Pro, sans-serif" font-size="10.5" fill="${C.accent}">Cáp dưới biển</text>
+        <text x="156" y="131" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.5" fill="#111111">Cáp trên bờ</text>
+        <text x="275" y="88" text-anchor="end" font-family="Be Vietnam Pro, sans-serif" font-size="10.5" fill="#333333">Cáp dưới biển</text>
       </svg>
     `;
   }

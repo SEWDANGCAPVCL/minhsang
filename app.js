@@ -543,24 +543,25 @@
     });
   }
 
-  function renderDocCardHtml(doc) {
+  function renderDocRowHtml(doc) {
     const typeLabel = DOC_TYPE_LABEL[doc.type] || 'Tài liệu';
     return `
-      <article class="doc-card">
-        <div class="doc-top">
-          <div class="doc-badges">
-            <span class="doc-badge">Lớp ${doc.grade}</span>
-            <span class="doc-badge type-${escapeHtml(doc.type)}">${escapeHtml(typeLabel)}</span>
-          </div>
+      <article class="doc-row">
+        <div class="doc-row-meta">
+          <span class="doc-badge is-grade">Lớp ${doc.grade}</span>
           <span class="doc-date">${fmtDateShort(doc.date)}</span>
         </div>
-        <h3 class="doc-title">${escapeHtml(doc.title)}</h3>
-        ${doc.excerpt ? `<p class="doc-excerpt">${escapeHtml(doc.excerpt)}</p>` : ''}
-        <div class="doc-actions">
-          ${doc.pdfUrl ? `<a class="btn btn-primary btn-sm" href="${escapeHtml(doc.pdfUrl)}" target="_blank" rel="noopener noreferrer">Mở PDF</a>` : ''}
-          <a class="btn btn-secondary btn-sm" href="${escapeHtml(doc.link)}" target="_blank" rel="noopener noreferrer">Xem bài gốc</a>
+        <div class="doc-row-main">
+          <h3 class="doc-title">${escapeHtml(doc.title)}</h3>
+          <div class="doc-sub">
+            <span class="doc-badge">${escapeHtml(typeLabel)}</span>
+            <span>${escapeHtml(doc.source)}</span>
+          </div>
+        </div>
+        <div class="doc-row-actions">
+          ${doc.pdfUrl ? `<a class="btn btn-primary btn-sm" href="${escapeHtml(doc.pdfUrl)}" target="_blank" rel="noopener noreferrer">PDF</a>` : ''}
+          <a class="btn btn-secondary btn-sm" href="${escapeHtml(doc.link)}" target="_blank" rel="noopener noreferrer">Bài gốc</a>
           <button type="button" class="btn btn-ghost btn-sm" data-doc-info="${escapeHtml(doc.id)}">Tóm tắt</button>
-          <span class="doc-source">${escapeHtml(doc.source)}</span>
         </div>
       </article>
     `;
@@ -612,7 +613,7 @@
     const genDraft = loadDraft(genId);
     const genBest = bestFor(genId);
     const gradeDocs = LIB.items.filter((d) => d.grade === g);
-    const latest4 = gradeDocs.slice(0, 4);
+    const latest5 = gradeDocs.slice(0, 5);
 
     const v12Cards = g === 12
       ? ['v1', 'v2'].map((id) => {
@@ -660,11 +661,11 @@
           <div class="masthead-frame">
             <div class="masthead-left">
               <span class="masthead-badge">TOÁN LỚP ${g}</span>
-              <small>${LIB.totalCount || 0} tài liệu mới</small>
+              <small>${gradeDocs.length} tài liệu mới</small>
             </div>
             <div class="masthead-right">
-              <h1 class="masthead-title">PHÒNG THI THỬ &amp; KHO TÀI LIỆU TOÁN ${g}</h1>
-              <p class="masthead-sub">NĂM HỌC 2026–2027 • TỰ ĐỘNG CẬP NHẬT MỚI NHẤT HẰNG NGÀY</p>
+              <h1 class="masthead-title">KỲ THI THỬ &amp; ÔN TẬP MÔN TOÁN — LỚP ${g}</h1>
+              <p class="masthead-sub">Năm học 2026–2027 · Thời gian làm bài: ${dur} phút · 22 câu · Thang điểm 10,00</p>
             </div>
           </div>
           <div class="structure-strip">
@@ -732,11 +733,11 @@
         <section class="mini-section">
           <div class="section-head">
             <h2>Tài liệu Toán lớp ${g} mới nhất (${fmtDateShort(LIB.updatedAt)})</h2>
-            <button type="button" class="btn btn-secondary btn-sm" id="btn-see-all-docs">Xem toàn bộ kho tài liệu</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-see-all-docs">Xem toàn bộ ${gradeDocs.length} tài liệu Lớp ${g}</button>
           </div>
           ${
-            latest4.length
-              ? `<div class="doc-grid">${latest4.map(renderDocCardHtml).join('')}</div>`
+            latest5.length
+              ? `<div class="doc-list">${latest5.map(renderDocRowHtml).join('')}</div>`
               : `<div class="empty-state">Chưa có dữ liệu tài liệu cho lớp ${g}.</div>`
           }
         </section>
@@ -858,7 +859,7 @@
         <div id="lib-results">
           ${
             visible.length
-              ? `<div class="doc-grid">${visible.map(renderDocCardHtml).join('')}</div>`
+              ? `<div class="doc-list">${visible.map(renderDocRowHtml).join('')}</div>`
               : `<div class="bxh-table-card"><div class="empty-state">Không tìm thấy tài liệu nào khớp với bộ lọc. Thử xóa từ khóa hoặc chọn "Tất cả".</div></div>`
           }
           ${
@@ -878,7 +879,7 @@
       $('#lib-results').innerHTML = `
         ${
           vis.length
-            ? `<div class="doc-grid">${vis.map(renderDocCardHtml).join('')}</div>`
+            ? `<div class="doc-list">${vis.map(renderDocRowHtml).join('')}</div>`
             : `<div class="bxh-table-card"><div class="empty-state">Không tìm thấy tài liệu nào khớp với bộ lọc. Thử xóa từ khóa hoặc chọn "Tất cả".</div></div>`
         }
         ${
@@ -891,6 +892,9 @@
       if (moreBtn) moreBtn.addEventListener('click', () => { state.libLimit += 18; refreshListOnly(); });
       wireDocModalButtons($('#lib-results'));
     }
+
+    const globalSearchEl = $('#global-search');
+    if (globalSearchEl && globalSearchEl.value !== state.libQuery) globalSearchEl.value = state.libQuery;
 
     viewRoot.querySelectorAll('[data-lib-grade]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -911,6 +915,8 @@
     $('#lib-search-inp').addEventListener('input', (e) => {
       state.libQuery = e.target.value;
       state.libLimit = 18;
+      const gs = $('#global-search');
+      if (gs) gs.value = e.target.value;
       refreshListOnly();
     });
 
@@ -1214,7 +1220,7 @@
       <div class="container exam-layout">
         <section class="exam-paper" id="exam-paper">
           <div class="paper-header">
-            <div class="paper-header-left"><span>${escapeHtml(exam.code)}</span><small style="font-weight:500;color:var(--accent-primary)">${exam.durationMinutes} phút</small></div>
+            <div class="paper-header-left"><span>${escapeHtml(exam.code)}</span><small>${exam.durationMinutes} phút</small></div>
             <div class="paper-header-right"><h1>${escapeHtml(exam.title.toUpperCase())}</h1><p>${escapeHtml(exam.subtitle.toUpperCase())}</p></div>
           </div>
           <div class="part-banner"><h2>PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn</h2><p>Gồm 12 câu (0,25 điểm/câu • tổng 3,00 điểm).</p></div>
@@ -1357,8 +1363,8 @@
       return true;
     };
     const statusBadge = (status, pts, maxPts) => {
-      const m = { correct: 'Đúng', wrong: 'Chưa đúng', partial: 'Đúng một phần', blank: 'Chưa làm' };
-      return `<span class="status-badge ${status}">${m[status]} • ${fmtScore(pts)}/${fmtScore(maxPts)}đ</span>`;
+      const m = { correct: '✓ Đúng', wrong: '✕ Chưa đúng', partial: '◐ Đúng một phần', blank: '— Chưa làm' };
+      return `<span class="status-badge ${status}">${m[status]} · ${fmtScore(pts)}/${fmtScore(maxPts)}đ</span>`;
     };
 
     const buildAnswersTab = () => {
@@ -1560,6 +1566,32 @@
 
   // Global static events
   $('#nav-home').addEventListener('click', () => { if (state.view === 'exam') saveDraft(); renderLobby(); });
+  const globalSearch = $('#global-search');
+  if (globalSearch) {
+    globalSearch.addEventListener('input', (e) => {
+      state.libQuery = e.target.value;
+      state.libLimit = 18;
+      if (state.view !== 'library') {
+        if (state.view === 'exam') saveDraft();
+        renderLibrary();
+      } else {
+        const inp = $('#lib-search-inp');
+        if (inp) {
+          inp.value = e.target.value;
+          inp.dispatchEvent(new Event('input'));
+        }
+      }
+    });
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === '/' && state.view !== 'exam') {
+      const tag = (document.activeElement && document.activeElement.tagName || '').toLowerCase();
+      if (tag !== 'input' && tag !== 'textarea' && tag !== 'select') {
+        e.preventDefault();
+        if (globalSearch) globalSearch.focus();
+      }
+    }
+  });
   document.querySelectorAll('.nav-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       if (state.view === 'exam') saveDraft();

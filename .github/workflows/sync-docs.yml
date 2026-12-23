@@ -1,0 +1,37 @@
+name: Sync Latest Math Documents (Grades 6-12)
+
+on:
+  schedule:
+    # Run daily at 06:00 AM GMT+7 (23:00 UTC)
+    - cron: '0 23 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  scan-and-commit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Scan latest documents from toanmath.com & thcs.toanmath.com
+        run: node scripts/scan-latest.mjs
+
+      - name: Commit updated library-latest.js if changed
+        run: |
+          if git diff --quiet data/library-latest.js; then
+            echo "No new documents found."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/library-latest.js
+          git commit -m "chore: auto-sync latest grade 6-12 math documents"
+          git push

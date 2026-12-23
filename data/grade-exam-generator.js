@@ -688,7 +688,8 @@
     const p1_1 = (() => {
       const x = randInt(2, 6), y = randInt(1, 5);
       return makeP1(uid, 1, `Cặp số nào sau đây là nghiệm của hệ $\\begin{cases} x + y = ${x + y} \\\\ x - y = ${x - y} \\end{cases}$?`,
-        `$(${x}; ${y})$`, [`$(${y}; ${x})$`, `$(${x + 1}; ${y})$`, `$(${x}; ${y + 1})$`],
+        `$(${x}; ${y})$`,
+        [`$(${y}; ${x})$`, `$(${x + 1}; ${y})$`, `$(${x}; ${y + 1})$`, `$(${x - 1}; ${y + 1})$`, `$(${x}; ${y - 1})$`],
         `Cộng hai phương trình: $2x = ${2 * x} \\Rightarrow x = ${x},\\ y = ${y}$.`);
     })();
 
